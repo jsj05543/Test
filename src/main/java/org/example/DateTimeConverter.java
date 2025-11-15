@@ -2,18 +2,23 @@ package org.example;
 
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
+import java.util.Map;
 
-public class DateTimeConverter {
-
-    static Locale taiwanLocale = Locale.TAIWAN;
-    static Locale chinaLocale = Locale.CHINA;
-    static Locale englishLocale = Locale.ENGLISH;
-    static Locale koreaLocale = Locale.KOREA;
-
-    static String pattern = "yyyy年MM月dd日 (E) hh:mm";
-
-    static DateTimeFormatter taiwanFormatter = DateTimeFormatter.ofPattern(pattern, taiwanLocale);
-    static DateTimeFormatter chinaFormatter = DateTimeFormatter.ofPattern(pattern, chinaLocale);
-    static DateTimeFormatter englishFormatter = DateTimeFormatter.ofPattern(pattern, englishLocale);
-    static DateTimeFormatter koreaFormatter = DateTimeFormatter.ofPattern(pattern, koreaLocale);
+public final class DateTimeConverter {
+    private static final String PATTERN = "yyyy年MM月dd日 (E) HH:mm";
+    
+    private static final Map<Locale, DateTimeFormatter> FORMATTERS = Map.of(
+        Locale.TAIWAN, DateTimeFormatter.ofPattern(PATTERN, Locale.TAIWAN),
+        Locale.CHINA, DateTimeFormatter.ofPattern(PATTERN, Locale.CHINA),
+        Locale.ENGLISH, DateTimeFormatter.ofPattern(PATTERN, Locale.ENGLISH),
+        Locale.KOREA, DateTimeFormatter.ofPattern(PATTERN, Locale.KOREA)
+    );
+    
+    private DateTimeConverter() {
+        throw new UnsupportedOperationException("Utility class");
+    }
+    
+    public static DateTimeFormatter getFormatter(Locale locale) {
+        return FORMATTERS.getOrDefault(locale, FORMATTERS.get(Locale.ENGLISH));
+    }
 }
